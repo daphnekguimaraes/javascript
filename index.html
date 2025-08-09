@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Parágrafo Interativo</title>
+  <title>Data e Hora Atual</title>
+  <title>Alternar Imagem</title>
+
+  <style>
+    #meuParagrafo {
+      color: black;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <p id="meuParagrafo">Oiiii! Clique no botão abaixo para mudar o estilo!</p>
+
+  <button onclick="mudarEstilo()">Mudar Estilo</button>
+
+  <script>
+    function mudarEstilo() {
+      const paragrafo = document.getElementById("meuParagrafo");
+      paragrafo.style.color = "purple";
+      paragrafo.style.fontSize = "24px";
+      paragrafo.style.fontFamily = "'Courier New', monospace";
+      paragrafo.style.fontWeight = "bold";
+    }
+  </script>
+
+
+<p id="dataHora"></p>
+
+  <button onclick="mostrarDataHora()">Mostrar Data e Hora</button>
+
+  <script>
+    function mostrarDataHora() {
+      const agora = new Date();
+      const dataFormatada = agora.toLocaleString('pt-BR');
+      document.getElementById("dataHora").textContent = "Data e hora atual: " + dataFormatada;
+    }
+  </script>
+
+<p>
+<img id="minhaImagem" src="https://media-gru1-2.cdn.whatsapp.net/v/t61.24694-24/491873729_468096599725160_3430061854894318141_n.jpg?ccb=11-4&oh=01_Q5Aa2QFOLjmy9nMfZ74JwgoylbATr-dYDPze6EcvOiIlfMLWUw&oe=68A39D84&_nc_sid=5e03e0&_nc_cat=100" alt="Imagem" width="300">
+<br><br>
+<button onclick="alternarImagem()">Alternar Imagem</button>
+</p>
+<script>
+  let imagemAtual = 1;
+
+  function alternarImagem() {
+    const img = document.getElementById("minhaImagem");
+
+    if (imagemAtual === 1) {
+      img.src = "https://lh3.googleusercontent.com/a/ACg8ocI_5xJFdZK0Jw_ROr1uCAaPKdzs-rfZqeHi2DckwYO0FgU388xZ=s288-c-no";
+      imagemAtual = 2;
+    } else {
+      img.src = "https://media-gru1-2.cdn.whatsapp.net/v/t61.24694-24/491873729_468096599725160_3430061854894318141_n.jpg?ccb=11-4&oh=01_Q5Aa2QFOLjmy9nMfZ74JwgoylbATr-dYDPze6EcvOiIlfMLWUw&oe=68A39D84&_nc_sid=5e03e0&_nc_cat=100";
+      imagemAtual = 1;
+    }
+  }
+</script>
+
+</body>
+</html>
